@@ -1,8 +1,8 @@
-# Klipora engine foundation (cli.py, worker.py, engine/ac/*)
+# ⚙️ Klipora engine foundation (cli.py, worker.py, engine/ac/*)
 
 Not a user-facing tool: the shared Python engine every tool runs on. Full API: `docs/ENGINE_API.md`.
 
-## What it does
+## ✨ What it does
 
 - `engine/cli.py run <job.json>` runs one tool action and streams JSON-lines progress; `health` checks Python,
   FFmpeg (+libass/nvenc), GPU + CUDA DLLs, cached Whisper models, the AI route (default: local OpenAI-compatible proxy at 127.0.0.1:8168) and free disk;
@@ -18,7 +18,7 @@ Not a user-facing tool: the shared Python engine every tool runs on. Full API: `
 - Legacy `engine/autocut.py` and `engine/caption.py` keep their CLI contract for the current panel (output file
   names like `<stem>_autocut.xml` unchanged).
 
-## UI language (Indonesian / English)
+## 🌐 UI language (Indonesian / English)
 
 Every user-facing engine text (error msg + hint, stage labels, stage notes, GPU queue note, warnings, health
 issues, `cli.py tools` titles/descriptions) comes from `engine/ac/locales/{id,en}.json` through `ac.i18n.tr`.
@@ -31,19 +31,19 @@ cacheRefreshed, noTranscript, noTranscriptYet, noAudio, off, notNeeded, words, f
 internal, badReview). Tool titles: `tool.<id>.title` / `tool.<id>.desc` (fallback: the module's TITLE/DESCRIPTION).
 `ac.util.fmt_sec` is locale-aware (`12,5 dtk` / `12.5 s`); `ac.i18n.secs` gives the adaptive form.
 
-## Settings read from `%APPDATA%\Klipora\settings.json` (written by the panel)
+## ⚙️ Settings read from `%APPDATA%\Klipora\settings.json` (written by the panel)
 
 Migrated once from `%APPDATA%\AutoCutBOT` (the old folder is copied, never moved).
 
 `workRoot` (default `%USERPROFILE%\Videos\Klipora`), `gpu` (true), `whisperModel` (`large-v3-turbo`),
 `lang` (`id`, speech language), `uiLang` (`auto`), `ai` (true), `aiModel` (""). Secrets stay in `<repo>\.env` and are never returned.
 
-## Caches written next to the media (established convention)
+## 📦 Caches written next to the media (established convention)
 
 `<stem>_env.npy/.json` (envelope), `<stem>_words.json` (v3), `<stem>_listen.json` (listener). The three test
 media (`KLIPORA_TEST_MEDIA`) had fresh caches on the dev machine (2026-10-05). The media files themselves are never modified.
 
-## What the Premiere verifier must test (step by step)
+## 🎯 What the Premiere verifier must test (step by step)
 
 1. Panel Settings: press the health check. Expect green Python/FFmpeg/GPU, both Whisper models "cached", AI dot
    green when an AI provider answers (grey with "AI offline ... pakai aturan" when it is stopped; in English "... using rules"). The key must not

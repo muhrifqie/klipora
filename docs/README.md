@@ -1,11 +1,11 @@
-# Klipora docs
+# 📚 Klipora docs
 
 Engineering documentation for Klipora: a Premiere Pro CEP panel (`panel/`) plus a Python engine (`engine/`).
 Start with the project [README](../README.md) for installation and the [contributing guide](../CONTRIBUTING.md)
 for the dev workflow. Some pages (user guides, the v3 checklist) are in Bahasa Indonesia; the technical
 references are in English.
 
-## Architecture and APIs
+## 🏗️ Architecture and APIs
 
 | File | What it covers |
 |---|---|
@@ -16,7 +16,7 @@ references are in English.
 | [AI_PROVIDERS.md](AI_PROVIDERS.md) | AI providers: user guide (Indonesian) and technical reference for profiles, encrypted keys, presets (local OpenAI-compatible proxy, OpenRouter, Gemini, OpenAI, xAI, Anthropic, ...), routing and fallbacks |
 | [CHANGELOG_v3.md](CHANGELOG_v3.md) | v3 release notes (Auto Caption + AI providers) and the live Premiere test checklist (Indonesian; uses the old name "AutoCut") |
 
-## Tools (`tools/`)
+## 🧰 Tools (`tools/`)
 
 | File | What it covers |
 |---|---|
@@ -37,7 +37,7 @@ references are in English.
 | [tools/broll.md](tools/broll.md) | B-Roll: moment picking, local library / Pexels / optional AI still, placement on a new track |
 | [tools/voice.md](tools/voice.md) | Suara Jernih (Clear Voice): denoise, EQ, loudness, preview |
 
-## Notes
+## 📝 Notes
 
 - **Not in the public repo:** `docs/research/` (research notes), `docs/shots/` (screenshots written by the headless
   tests, the default `--shots` folder) and `proto/` (prototypes) are internal and gitignored. Docs mention them only

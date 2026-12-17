@@ -1,4 +1,4 @@
-# Viral Clips / Klip Viral (tool id `viral`)
+# 🔥 Viral Clips / Klip Viral (tool id `viral`)
 
 Finds the moments of a long video that work as Shorts / TikTok / Reels clips, scores them 0-100, lets the user check
 them in Tinjau, then turns the checked ones into **one new sub-sequence per clip** ("Viral 01 - <judul>") plus
@@ -18,7 +18,7 @@ Background: internal research notes (not published): pipeline, presets, outputs;
 local expansion, rescore; degradation.
 
 
-## Names, tags and language (Klipora)
+## 🏷️ Names, tags and language (Klipora)
 
 - UI title "Viral Clips" (tab "Viral") in English, "Klip Viral" in Indonesian. Every panel text is a locale key
   `viral.*`, host error texts are `host.viral*` (via `acT`), engine texts (stage labels, warnings, review notes,
@@ -31,7 +31,7 @@ local expansion, rescore; degradation.
   review and result lists). AI prompts are not translated. `ui_tests/viral.mjs` ends with an English pass (setup,
   review, result: no Indonesian leftovers).
 
-## What the user sees (panel, Bahasa Indonesia)
+## 🖥️ What the user sees (panel, Bahasa Indonesia)
 
 | Control | Default | Engine param |
 |---|---|---|
@@ -65,7 +65,7 @@ pilihan", **Hapus hasil** (two clicks: deletes only the sequences this panel cre
 `[Klipora-VR]` markers, plus the "Klipora Viral" bin when this session created it and it is empty), "Lanjut ke Auto
 Caption".
 
-## Engine
+## 🏗️ Engine
 
 ### `analyze`
 
@@ -130,7 +130,7 @@ Colour: 0 green (>= 80), 4 yellow (60-79), 3 orange (< 60). `NO_CLIPS` when noth
 | 49 s, rules | 1 clip (15,2-36,9 s) |
 | Example AI picks | "Cloudflare Aman Website dari Hacker" (77, hook "Cloudflare lindungi webmu dari hacker"), "Cara Beli Domain dari Rumah Web" (71), "Cara Update Nameserver Domain .com" (70) |
 
-## Host (`panel/host/36_viral.jsx`, ES3)
+## 🧩 Host (`panel/host/36_viral.jsx`, ES3)
 
 | Function | Does |
 |---|---|
@@ -158,7 +158,7 @@ sequence is opened before the call (Auto Reframe works on the timeline sequence)
 the background. Premiere puts the result in a root bin "Auto Reframed Sequences"; the panel moves each one into
 "Klipora Viral" (`bac_viral_adopt`) and drops that bin again when this run created it.
 
-## Tests
+## 🧪 Tests
 
 ```
 python engine/tests/test_viral.py            # offline, ~3 s: helpers, rules on 34,6 mnt / 49 s / edited 15-clip
@@ -170,7 +170,7 @@ node tools/ui_test.mjs tools/ui_tests/viral.mjs --seq long35           # 50 chec
 AC_VIRAL_AI=1 node tools/ui_test.mjs tools/ui_tests/viral.mjs --seq long35   # AI on (uses the AI cache when warm)
 ```
 
-## What the Premiere verifier must test (step by step, live 26.2.2)
+## 🎯 What the Premiere verifier must test (step by step, live 26.2.2)
 
 Work on a sequence made from the 34,6-min test media (or the 2-min one) in bin `Klipora Test`; never save.
 
@@ -201,7 +201,7 @@ Work on a sequence made from the 34,6-min test media (or the 2-min one) in bin `
 10. Cancel during "Buat N klip" (Esc): stops between clips, toast says how many were already made.
 11. Restore: delete every test sequence/bin you made, restore the user's active sequence, never save.
 
-## Live Premiere verification (2026-10-05, Premiere 26.2.2, verifier agent)
+## 🧪 Live Premiere verification (2026-10-05, Premiere 26.2.2, verifier agent)
 
 (Recorded before the Klipora rename: `[AC-VR]` / "AutoCut Viral" here are `[Klipora-VR]` / "Klipora Viral" today; the old names are still recognised.)
 
@@ -247,7 +247,7 @@ Fixed during verification:
 - Hook note "menit!. Penjelasan" (double punctuation); In/Out estimate said "Video ini"; Riwayat lines for apply/make
   had no sequence name / used the work root.
 
-## Known limits / UNVERIFIED
+## ⚠️ Known limits / UNVERIFIED
 
 - The Auto Reframe 9:16 of a screen recording follows faces/subjects (Premiere's engine); Motion changes of the source
   clip are not kept in the 9:16 version.

@@ -1,9 +1,9 @@
-# Tiru gaya dari gambar + Brand Kit (Auto Caption)
+# 🎨 Tiru gaya dari gambar + Brand Kit (Auto Caption)
 
 Panduan pemakai. Detail teknis untuk agen/dev: `docs/CAPTIONS_API.md` bagian 12. Kode: `engine/ac/captions/stylist.py`,
 `engine/ac/captions/brandkit.py`, panel `panel/js/tools/captions_brand.js`. Screenshot (gitignored `--shots` folder): `v3_brand_*.png`.
 
-## 1. Tiru gaya dari gambar
+## 🎨 1. Tiru gaya dari gambar
 
 Lihat caption bagus di video orang lain? Ambil screenshot-nya, Klipora meniru gayanya untuk caption kamu.
 
@@ -38,7 +38,7 @@ Tips supaya hasilnya pas:
 - Huruf ditiru dengan font yang **mirip** dari koleksi Klipora (bukan font yang persis sama).
 - Setelah dipakai, sisanya bisa dirapikan di tab Gaya (ukuran, warna, posisi).
 
-## 2. Brand Kit
+## 🎨 2. Brand Kit
 
 Simpan warna, font, dan nama produk/channel kamu sekali, pakai di semua video. Bisa beberapa kit (misalnya per toko
 atau per channel), satu yang aktif.
@@ -66,7 +66,7 @@ Kit disimpan di `%APPDATA%\Klipora\brandkit.json` (dipindah sekali dari folder l
 kata aktif, kotak, cahaya, gradasi kalau ada), font judul dipakai, kata brand masuk Kamus dan diberi warna Utama,
 emoji diatur sesuai kit. Bentuk template (animasi, posisi, ukuran) tidak berubah. Satu kali Ctrl Z mengembalikan semuanya.
 
-## 3. Sorot kata penting (AI)
+## ✨ 3. Sorot kata penting (AI)
 
 Tab **Gaya** > **Sorot kata penting (AI)**. Klipora memilih kata yang pantas diberi warna:
 - kata brand dari Brand Kit aktif (selalu, warna Utama),
@@ -78,7 +78,7 @@ Paling banyak 1 kata per caption (ditambah kata brand). Hasilnya **saran**: cent
 klik waktu (misalnya 0:04,91) untuk melihatnya di pratinjau, lalu **Terima semua** atau **Terima n kata**. **Tolak
 semua** = tidak ada yang berubah. Kata yang sudah kamu warnai sendiri tidak diubah. Ctrl Z membatalkan.
 
-## 4. Bahasa tampilan (Indonesia / English)
+## 🌐 4. Bahasa tampilan (Indonesia / English)
 
 Semua teks di kartu Tiru gaya, bar Brand Kit, lembar Brand Kit, daftar Sorot kata penting, dan tab Animasi (Pustaka,
 Studio, Efek suara) mengikuti **Pengaturan > Bahasa tampilan** (Otomatis ikut Premiere, Bahasa Indonesia, atau
@@ -91,7 +91,7 @@ Nama di proyek Premiere sama di kedua bahasa: track audio efek suara **Klipora S
 Proyek lama dengan track **AutoCut SFX** tetap dikenali (Terapkan lagi mengganti isinya di track lama itu). File
 ekspor Gaya Saya tetap memakai format `autocut.caption_styles` (file lama dan `klipora.caption_styles` bisa diimpor).
 
-## 5. Kalau ada masalah
+## 🛠️ 5. Kalau ada masalah
 
 | Gejala | Artinya | Yang dilakukan |
 |---|---|---|
@@ -102,7 +102,7 @@ ekspor Gaya Saya tetap memakai format `autocut.caption_styles` (file lama dan `k
 | "AI tidak dipakai" | AI mati di Pengaturan, atau penyedia AI tidak punya model Vision | Pengaturan > AI > Penyedia AI, isi kolom Vision |
 | Font kit "tidak ada di PC ini" | Font Windows yang dipilih sudah dihapus | Pilih font lain di Brand Kit |
 
-## 6. Biaya, privasi, risiko
+## 🔐 6. Biaya, privasi, risiko
 
 - AI pembaca gambar mengirim gambar yang kamu tempel (diperkecil) ke penyedia AI yang aktif. Untuk Proxy lokal (kompatibel OpenAI),
   batasnya tergantung proxy yang kamu jalankan. Hasil disimpan, gambar yang sama tidak dikirim lagi.

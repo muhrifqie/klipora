@@ -1,4 +1,4 @@
-# Auto Chapters / Bab Otomatis (tool id `chapters`)
+# 🔖 Auto Chapters / Bab Otomatis (tool id `chapters`)
 
 YouTube chapters for a sequence: chapter starts and titles from the transcript, an editable list in the panel,
 then cyan **Chapter markers** on the sequence (tag `[Klipora-CH]`, replaced on every re-run) plus the
@@ -10,7 +10,7 @@ Files: `engine/ac/tools/chapters.py`, `engine/tests/test_chapters.py`, `panel/js
 Background: internal research notes and prototypes (not published) on AI chapters and prompting.
 
 
-## Names, tags and language (Klipora)
+## 🏷️ Names, tags and language (Klipora)
 
 - UI title "Auto Chapters" (tab "Chapters") in English, "Bab Otomatis" (tab "Bab") in Indonesian. Every panel text is a
   locale key `chapters.*` (`panel/locales/{id,en}.json`), host error texts are `host.chapters*` (via `acT`), engine
@@ -25,7 +25,7 @@ Background: internal research notes and prototypes (not published) on AI chapter
   title/description/hashtags are marked `data-i18n-skip` (user/AI content). `ui_tests/chapters.mjs` ends with an
   English pass (setup, editor, result: no Indonesian leftovers).
 
-## What it does
+## ✨ What it does
 
 1. **Analyze** (engine `analyze`): timeline words (scope aware, sequence time) -> sentence units -> Whisper outro
    hallucinations and word loops dropped -> ~30 s blocks -> the video is split into ~10-minute parts that are asked
@@ -57,7 +57,7 @@ Background: internal research notes and prototypes (not published) on AI chapter
 5. **Existing chapters**: when the sequence already has `[Klipora-CH]` markers the setup view says so and "Edit bab yang
    ada" loads them into the editor (no engine, no AI).
 
-## Settings (panel state, per viewer) and defaults
+## ⚙️ Settings (panel state, per viewer) and defaults
 
 | UI | Default | Engine param |
 |---|---|---|
@@ -72,7 +72,7 @@ Background: internal research notes and prototypes (not published) on AI chapter
 Settings read by the engine: `ai`, `aiModel` ("" = grok-fast), `glossary` (brand spellings for the prompts),
 `workRoot`.
 
-## Engine actions (`engine/ac/tools/chapters.py`)
+## 🔌 Engine actions (`engine/ac/tools/chapters.py`)
 
 | Action | Input | Result |
 |---|---|---|
@@ -87,14 +87,14 @@ AI answers are cached per part in `%LOCALAPPDATA%\AutoCutBOT\ai_cache` (key = pr
 re-running with the same settings costs no AI request. A failed part falls back to rule picks for that part only
 (`source: "mixed"`).
 
-## Host functions (`panel/host/35_chapters.jsx`, ES3)
+## 🧩 Host functions (`panel/host/35_chapters.jsx`, ES3)
 
 `bac_chapters_apply(list, seqId)` -> `{ok, id, name, removed, added, n, chapters}`;
 `bac_chapters_read(seqId)` -> `{ok, id, name, duration, chapters:[{t,end,name,comment,type,color,guid}]}`;
 `bac_chapters_clear(seqId)` -> `{ok, id, name, removed}`. `seqId` = the analysed sequence (empty = active); a
 missing id returns "Sequence untuk bab ini tidak ditemukan lagi...". Built on `tlAddMarker` (lab-verified).
 
-## Measured (this PC, 2026-10-05, real media, cached transcripts)
+## 🧪 Measured (this PC, 2026-10-05, real media, cached transcripts)
 
 | Case | Result |
 |---|---|
@@ -104,7 +104,7 @@ missing id returns "Sequence untuk bab ini tidak ditemukan lagi...". Built on `t
 | 34,6 min, no AI | 0,03 s, 9 chapters, e.g. `02:30 Deposit, Toko, Webhook`, `13:17 Verifikasi, Nameserver, Pengaturan`, `33:11 Telegram, Stok, Setting` |
 | Meta (34,6 min) | 1 request; 3 titles, description with chapters, 10 hashtags, tags |
 
-## Tests
+## 🧪 Tests
 
 - `python engine/tests/test_chapters.py` (offline, ~3 s, no quota): rules (count, titles, timestamps >= 1 h,
   YouTube issues, merge determinism, hallucination filter), rule fallback on all 3 media (counts Sedikit < Normal <
@@ -122,7 +122,7 @@ missing id returns "Sequence untuk bab ini tidak ditemukan lagi...". Built on `t
   `build_chapters_rule.png` (no AI, flagged titles), `build_chapters_warn.png`, `build_chapters_result.png`,
   `build_chapters_meta.png`.
 
-## What the Premiere verifier must test (step by step)
+## 🎯 What the Premiere verifier must test (step by step)
 
 Work in bin `Klipora Test`, restore the user's active sequence at the end, never save, delete only what you made.
 
@@ -155,7 +155,7 @@ Work in bin `Klipora Test`, restore the user's active sequence at the end, never
     the supported path).
 15. Cleanup: delete test sequence + bin, re-activate the user's sequence, never save.
 
-## Live Premiere verification (2026-10-05, Premiere 26.2.2, verifier agent)
+## 🧪 Live Premiere verification (2026-10-05, Premiere 26.2.2, verifier agent)
 
 (Recorded before the Klipora rename: `[AC-CH]` here is `[Klipora-CH]` today; old markers are still recognised.)
 
@@ -192,7 +192,7 @@ identical to before), user's sequence + playhead (16,17 dtk) restored, project n
 | Tulis ulang judul (AI) | 2,7 s, 1 request, 3 titles, undo toast |
 | Ctrl+Z (panel side) | CDP key event outside a text field -> "Perubahan dibatalkan" |
 
-## Known gaps / UNVERIFIED
+## ⚠️ Known gaps / UNVERIFIED
 
 - Ctrl+Z from the real keyboard: Ctrl+Z is not in `AC.keys` key interest, so Premiere most likely takes it (undoes
   its own last action). Only the panel side was verified (CDP key event). The undo button is the supported path.

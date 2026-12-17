@@ -1,6 +1,8 @@
-# Security
+# 🔐 Security
 
-## Reporting a vulnerability
+> How to report vulnerabilities and how Klipora handles secrets.
+
+## 🔐 Reporting a vulnerability
 
 Please **do not open a public issue** for security problems. Use GitHub's private
 [security advisory form](https://github.com/muhrifqie/klipora/security/advisories/new) instead, with:
@@ -12,7 +14,7 @@ Please **do not open a public issue** for security problems. Use GitHub's privat
 Never include real API keys, `.env` files, cookies or HAR captures in a report. You should get a first reply within
 7 days. Fixes land on `main`; there are no separately maintained release branches yet.
 
-## How secrets are handled
+## 🔐 How secrets are handled
 
 | Secret | Where it lives | Notes |
 |---|---|---|
@@ -30,7 +32,7 @@ Other rules the code follows:
 - AI output is treated as untrusted data: it is parsed, validated against a schema and shown for review before
   anything changes on the timeline.
 
-## Things to know
+## 📝 Things to know
 
 - **PlayerDebugMode.** Klipora is unsigned, so Premiere only loads it with
   `HKCU\Software\Adobe\CSXS.12\PlayerDebugMode = 1`. That setting lets *any* unsigned CEP extension in your

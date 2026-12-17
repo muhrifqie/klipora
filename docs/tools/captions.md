@@ -1,4 +1,4 @@
-# Auto Captions (`captions`): engine half
+# 💬 Auto Captions (`captions`): engine half
 
 Animated word-by-word captions for the active sequence, beating autocut.com AutoCaptions on: local transcription,
 works on already-cut Klipora sequences, Indonesian text rules, real-footage preview in ~0.1 s, per-word editing
@@ -8,7 +8,7 @@ Test: `python engine/tests/test_captions.py` (offline, ~6 s). Build screenshot (
 (engine previews over the real frame: 10 looks incl. per-word overrides, word pills, portrait crops, plus the
 19-template gallery).
 
-## What it does
+## ✨ What it does
 
 1. **doc**: maps the transcript (cache v3, one GPU transcription per media) onto the timeline, applies
    deterministic Indonesian rules (glossary sound-alikes like "toko kitah" -> "TokoKita", "50 ribu" -> "50.000",
@@ -24,7 +24,7 @@ Test: `python engine/tests/test_captions.py` (offline, ~6 s). Build screenshot (
 6. **srt** (native caption track), **burn** (3 s MP4 loop for checking), **mogrt** (optional native editable
    MOGRTs for short videos), **cleanup** (AI text fixes as a review list, applied only on accept).
 
-## Names and language
+## 🏷️ Names and language
 
 - UI: "Auto Caption" / tab "Caption" in Indonesian, "Auto Captions" / tab "Captions" in English. The panel follows
   the Klipora display language (Settings, or Premiere's UI language when set to automatic) and can switch live
@@ -38,7 +38,7 @@ Test: `python engine/tests/test_captions.py` (offline, ~6 s). Build screenshot (
 - English test: `node tools/ui_test.mjs tools/ui_tests/captions_en.mjs` (boots with Premiere locale en_US, walks
   setup, every sub tab, the live en -> id -> en switch and the overlay apply).
 
-## Settings and defaults
+## ⚙️ Settings and defaults
 
 | Setting | Default | Notes |
 |---|---|---|
@@ -52,7 +52,7 @@ Test: `python engine/tests/test_captions.py` (offline, ~6 s). Build screenshot (
 | MOGRT | off (`enable`) | max 300 clips, fonts must be installed |
 | AI cleanup | only on click | grok-fast, cached; falls back to rules when no AI provider answers |
 
-## How it lands in Premiere
+## 🎬 How it lands in Premiere
 
 - Overlay: one clip from 0 on the top video track **"Klipora Captions"** (created once, replaced on re-run; an old
   "AutoCut Captions" track is reused),
@@ -62,7 +62,7 @@ Test: `python engine/tests/test_captions.py` (offline, ~6 s). Build screenshot (
 - MOGRT -> track "Klipora Captions (Editable)", one graphic per page (or per word state), pop-in via `gxPopIn`.
 - Optional toggle "Samakan warna dengan preview" = `compositeLinearColor=false` on that sequence (never silently).
 
-## What the Premiere verifier must test (step by step)
+## 🎯 What the Premiere verifier must test (step by step)
 
 Work in bin `Klipora Test` on a sequence made from `%KLIPORA_TEST_MEDIA%\talk_49s.mp4`
 (`createNewSequenceFromClips`), restore the user's active sequence at the end, delete only what you created,
@@ -105,7 +105,7 @@ never save. Engine jobs can run without the caption UI (built later): write the 
     changed it on anything but the test sequence (you should not have); restore the user's active sequence and CTI.
     Delete the scratch workdir (renders).
 
-## Known limits
+## ⚠️ Known limits
 
 - Full-length burn-in MP4 is not offered (export from Premiere with the overlay track).
 - Bilingual captions, SFX, per-speaker styles: not built (roadmap P2/P3).

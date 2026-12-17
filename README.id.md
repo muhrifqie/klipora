@@ -2,7 +2,7 @@
   <img src="website/assets/logo.svg" width="72" alt="Logo Klipora">
 </p>
 
-<h1 align="center">Klipora</h1>
+<h1 align="center">🎬 Klipora</h1>
 
 <p align="center">
   <strong>Bagian membosankan dari edit video, biar Premiere Pro yang urus.</strong><br>
@@ -25,7 +25,7 @@
 
 ---
 
-## Apa itu Klipora
+## 🎯 Apa itu Klipora
 
 Klipora terdiri dari dua bagian:
 
@@ -38,7 +38,7 @@ Klipora terdiri dari dua bagian:
 Tampilan tersedia dalam **Bahasa Indonesia dan English** (mengikuti bahasa Premiere, atau pilih di Pengaturan).
 Transkripsi dan aturannya disetel untuk ucapan Bahasa Indonesia dan Inggris.
 
-## Fitur
+## ✨ Fitur
 
 **Potong**
 - **Potong Silence**: membuang jeda di semua track audio yang tidak di-mute. Ada empat preset, garis ambang yang
@@ -69,7 +69,7 @@ Transkripsi dan aturannya disetel untuk ucapan Bahasa Indonesia dan Inggris.
 Ada juga resep sekali klik, palet perintah (<kbd>Ctrl</kbd>+<kbd>K</kbd>), riwayat, dan lapisan AI opsional
 yang tidak pernah wajib: setiap fitur AI punya cadangan berbasis aturan.
 
-## Kebutuhan
+## 📋 Kebutuhan
 
 | Bagian | Yang dibutuhkan |
 |---|---|
@@ -80,7 +80,7 @@ yang tidak pernah wajib: setiap fitur AI punya cadangan berbasis aturan.
 | GPU | Opsional. GPU NVIDIA dengan driver baru menjalankan Whisper di CUDA 12 (dites dengan VRAM 8 GB). Tanpa GPU, CPU yang dipakai. |
 | Disk | Beberapa GB kosong untuk model Whisper, cache, dan render. |
 
-## Cara pasang
+## 🚀 Cara pasang
 
 Buka PowerShell. Contoh di sini memakai `C:\klipora`.
 
@@ -131,7 +131,7 @@ Buka ulang Premiere Pro, lalu pilih **Window > Extensions > Klipora**. Panel tet
 4. Buka sebuah sequence dan mulai dari **Potong Silence**. Transkripsi pertama mengunduh model Whisper
    (`large-v3-turbo`), jadi sekali itu lebih lama.
 
-## Penyedia AI (opsional)
+## 🤖 Penyedia AI (opsional)
 
 Klipora tidak butuh AI untuk bekerja. Kalau kamu menambah penyedia di **Pengaturan > AI**, beberapa alat memberi
 saran yang lebih pintar (judul bab, peringkat klip viral, merapikan teks caption, rencana B-roll, sorot kata
@@ -143,7 +143,7 @@ Preset bawaan: OpenRouter, Gemini, OpenAI, xAI, Anthropic, DeepSeek, Groq, Ollam
 jalankan sendiri), dan endpoint custom. Beberapa penyedia bisa diurutkan sebagai cadangan. Lihat
 [docs/AI_PROVIDERS.md](docs/AI_PROVIDERS.md).
 
-## Privasi
+## 🔐 Privasi
 
 - Video, audio, dan transkrip diproses **di PC kamu**. Tidak ada yang diunggah kecuali kamu menyalakan penyedia
   AI, dan itu pun hanya teks transkrip (dan untuk beberapa fitur visual, satu-dua frame) yang dikirim ke penyedia
@@ -153,7 +153,7 @@ jalankan sendiri), dan endpoint custom. Beberapa penyedia bisa diurutkan sebagai
 - Tanpa telemetri, tanpa akun, tanpa cek update. Koneksi lain hanya unduhan model Whisper sekali di awal
   (Hugging Face, lewat faster-whisper) dan pencarian Pexels kalau kamu mengisi kunci Pexels untuk B-Roll.
 
-## Pengujian
+## 🧪 Pengujian
 
 ```powershell
 # Tes engine (offline, tanpa GPU, tanpa kuota AI). Tes yang butuh video asli dilewati dengan rapi.
@@ -171,7 +171,7 @@ Tes dengan video asli membaca `KLIPORA_TEST_MEDIA`, yaitu folder berisi `talk_49
 nama tadi ke file di tempat lain. Tanpa variabel itu, tesnya dilewati, dan beberapa tes inti memakai klip sintetis
 kecil buatan FFmpeg. Detailnya di [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Struktur proyek
+## 📁 Struktur proyek
 
 ```
 panel/            ekstensi CEP: index.html, js/ (core, pages, tools), css/, host/*.jsx (ExtendScript), locales/
@@ -183,7 +183,7 @@ website/          situs statis (klipora.vercel.app), dibuat oleh website/_tools/
 docs/             spesifikasi, API engine/panel, satu halaman per alat (mulai dari docs/README.md)
 ```
 
-## Rencana
+## 🗺️ Rencana
 
 - ZXP bertanda tangan / installer, supaya PlayerDebugMode tidak perlu lagi
 - Dukungan macOS
@@ -192,12 +192,12 @@ docs/             spesifikasi, API engine/panel, satu halaman per alat (mulai da
 
 Ide dan laporan bug silakan lewat [issues](https://github.com/muhrifqie/klipora/issues).
 
-## Lisensi
+## 📄 Lisensi
 
 [MIT](LICENSE). Font bawaan memakai SIL Open Font License (`engine/ac/captions/fonts/LICENSES`), model
 DeepFilterNet3 memakai MIT, dan model wajah YuNet memakai lisensi MIT (lihat README di samping modelnya).
 
-## Catatan
+## 📝 Catatan
 
 Klipora adalah proyek independen dan **tidak berafiliasi dengan, didukung, atau disponsori oleh Adobe**. Adobe dan
 Premiere Pro adalah merek dagang Adobe Inc. Merek lain milik pemiliknya masing-masing.

@@ -1,10 +1,10 @@
-# Contributing to Klipora
+# 🤝 Contributing to Klipora
 
 Thanks for helping. Bug reports, fixes, new caption templates, translations and docs are all welcome.
 Open an [issue](https://github.com/muhrifqie/klipora/issues) first for larger changes so we can agree on the
 approach.
 
-## Dev setup
+## 🚀 Dev setup
 
 1. Follow the install steps in the [README](README.md) (Python 3.12+, FFmpeg full build, the CEP junction and
    `PlayerDebugMode`). Developing straight from your clone through the junction means a panel reload picks up
@@ -17,7 +17,7 @@ approach.
 Architecture, contracts and per-tool notes live in [docs/](docs/README.md). Start with `docs/SPEC.md`,
 `docs/PANEL_API.md` and `docs/ENGINE_API.md`.
 
-## Tests
+## 🧪 Tests
 
 Run these before opening a pull request:
 
@@ -56,7 +56,7 @@ synthetic clip generated with FFmpeg (`engine/tests/_common.py: synth_clip`), an
 falls back to the mock engine. Transcripts and analysis caches are written next to the media
 (`*_words.json`, `*_env.npy`, ...); the first run transcribes once. Never commit footage, transcripts or caches.
 
-## i18n rules
+## 🌐 i18n rules
 
 The UI ships in Indonesian (`id`, the source language) and English (`en`).
 
@@ -69,7 +69,7 @@ The UI ships in Indonesian (`id`, the source language) and English (`en`).
   `// i18n-ignore` or `# i18n-ignore` line comment.
 - Plain, friendly wording. Keep terms consistent with existing strings (e.g. "Review", "Apply", "sequence").
 
-## Runtime constraints
+## ⚙️ Runtime constraints
 
 - **Panel JS** (`panel/js`) runs in CEP 12 = **Chromium 99**: no ES modules, no `structuredClone`, `.at()`,
   `replaceAll`, `Array.prototype.findLast`, top-level `await`, etc. Every file is an IIFE that only adds to
@@ -82,7 +82,7 @@ The UI ships in Indonesian (`id`, the source language) and English (`en`).
   `requirements.txt`. The AI layer must stay stdlib-only and every AI feature needs a rule-based fallback.
 - Never block a core feature on AI, the network or the GPU.
 
-## Secrets and privacy
+## 🔐 Secrets and privacy
 
 - Never commit `.env`, API keys, tokens, cookies, HAR files, personal footage, transcripts or screenshots of your
   desktop. `.gitignore` covers the usual paths; check `git status` before committing.
@@ -91,7 +91,7 @@ The UI ships in Indonesian (`id`, the source language) and English (`en`).
 - Screenshots for docs or the website: use the headless harness (`--shots`) with the neutral fixtures, not
   captures of your own projects.
 
-## Pull requests
+## 🤝 Pull requests
 
 - One topic per PR, with a short description of what changed and how you tested it (commands + result).
 - Code, comments and commit messages in English; UI text in both locales.
